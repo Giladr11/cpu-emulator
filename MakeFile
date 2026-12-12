@@ -1,11 +1,21 @@
 CC = gcc
-ROOT_SRC_DIR = src
+SRC_DIR = src
 BUILD_DIR = build
 
-SOURCES = $(shell find $(ROOT_SRC_DIR) -type f -name "*.c")
+ASSEMBLER_SOURCE = arm_assembler.c
+ASSEMBLER_BUILD = $(BUILD_DIR)/arm_assembler
+
+SOURCES = $(shell find $(ROOT_SRC_DIR) -type f -name "*.c" ! -name $(ASSEMBLER_SOURCE))
 CPU_EMULATOR = $(BUILD_DIR)/cpu_emulator
 
-em: $(CPU_EMULATOR)
+all: $(ASSEMBLER_BUILD) $(CPU_EMULATOR)
+
+$(ASSEMBLER_BUILD): $(SRC_DIR)/$(ASSEMBLER_SOURCE)
+	$(CC) $^ -o $@
 
 $(CPU_EMULATOR): $(SOURCES)
 	$(CC) $^ -o $@
+
+clean:
+	@echo "Cleaning Build Dir..."
+	rm -rf build/*

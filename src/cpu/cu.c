@@ -2,32 +2,32 @@
     Purpose: CPU's Control Unit, manages cpu flow.
 */
 
-#include "include/isa.h"
-#include <cu.h>
+#include "../include/isa.h"
+#include "../include/cu.h"
 
 /* Opcodes handler */
-const opcode_handler_t opcode_handlers[256] = {
-    [OP_LOAD]  = op_load,
-    [OP_STORE] = op_store,
-    [OP_ADD]   = op_add,
-    [OP_SUB]   = op_sub,
-    [OP_MUL]   = op_mul,
-    [OP_DIV]   = op_div,
-    [OP_XOR]   = op_xor,
-    [OP_OR]    = op_or,
-    [OP_AND]   = op_and,
-    [OP_SHR]   = op_shr,
-    [OP_SHL]   = op_shl,
-    [OP_JZ]    = op_jz,
-    [OP_JNZ]   = op_jnz,
-    [OP_JMP]   = op_jmp,
-    [OP_CMP]   = op_cmp,
-    [OP_PUSH]  = op_push,
-    [OP_POP]   = op_pop,
-    [OP_HLT]   = op_hlt,
-    [OP_MOV]   = op_mov,
-    [OP_NOP]   = op_nop,
-};
+// const opcode_handler_t opcode_handlers[256] = {
+//     [OP_LOAD]  = op_load,
+//     [OP_STORE] = op_store,
+//     [OP_ADD]   = op_add,
+//     [OP_SUB]   = op_sub,
+//     [OP_MUL]   = op_mul,
+//     [OP_DIV]   = op_div,
+//     [OP_XOR]   = op_xor,
+//     [OP_OR]    = op_or,
+//     [OP_AND]   = op_and,
+//     [OP_SHR]   = op_shr,
+//     [OP_SHL]   = op_shl,
+//     [OP_JZ]    = op_jz,
+//     [OP_JNZ]   = op_jnz,
+//     [OP_JMP]   = op_jmp,
+//     [OP_CMP]   = op_cmp,
+//     [OP_PUSH]  = op_push,
+//     [OP_POP]   = op_pop,
+//     [OP_HLT]   = op_hlt,
+//     [OP_MOV]   = op_mov,
+//     [OP_NOP]   = op_nop,
+// };
 
 /*
  * Fetch phase.
@@ -36,6 +36,12 @@ const opcode_handler_t opcode_handlers[256] = {
 */
 uint32_t fetch_instruction(system_t* system)
 {
+    if (system->cpu->registers[REG_PC] > (RAM_SIZE - 4))
+    {
+        system->cpu->halted = true;
+        return 0;
+    }
+    
     uint32_t ram_instruction = 
         (uint32_t)system->ram[system->cpu->registers[REG_PC]++] |
         ((uint32_t)system->ram[system->cpu->registers[REG_PC]++] << 8) |
@@ -69,7 +75,7 @@ arm_instruction_t decode_instruction(uint32_t ram_instruction)
  * Execute phase
  * Recieves a decoded ram fetched instruction
 */
- execute_instruction(system_t* system, arm_instruction_t decoded_instruction)
+void execute_instruction(system_t* system, arm_instruction_t decoded_instruction)
 {
 
 }

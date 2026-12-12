@@ -165,7 +165,6 @@ static int encode_dp(const char *mnemonic, char op[][64], int n,
         op2 = (uint32_t)rm;
     }
 
-    /* AL condition, immediate bit, opcode, S bit for CMP, Rn, Rd, Operand2. */
     *word = 0xE0000000u | (immediate_bit << 25) |
             ((uint32_t)opcode << 21) |
             ((uint32_t)(!strcmp(mnemonic, "CMP")) << 20) |
@@ -249,7 +248,7 @@ static int encode_line(SourceLine *line, uint32_t *word,
 
     if (!strcmp(mnemonic, "NOP")) {
         if (n) { snprintf(error, error_size, "NOP takes no operands"); return 0; }
-        *word = 0xE1A00000u; /* MOV R0, R0 */
+        *word = 0xE1A00000u; 
         return 1;
     }
 
@@ -329,7 +328,7 @@ static int first_pass(const char *input) {
         lines[line_count].source_line = source_line;
         lines[line_count].address = address;
         line_count++;
-        address += 4; /* A32 instructions are always 4 bytes. */
+        address += 4; 
     }
     fclose(f);
     return 1;

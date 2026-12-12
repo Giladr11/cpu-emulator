@@ -29,26 +29,26 @@ typedef enum {
 
 
 /* Opcode Logic declarations */
-void op_load(system_t* system, opcode_t opcode);
-void op_store(system_t* system, opcode_t opcode);
-void op_add(system_t* system, opcode_t opcode);
-void op_sub(system_t* system, opcode_t opcode);
-void op_mul(system_t* system, opcode_t opcode);
-void op_div(system_t* system, opcode_t opcode);
-void op_xor(system_t* system, opcode_t opcode);
-void op_or(system_t* system, opcode_t opcode);
-void op_and(system_t* system, opcode_t opcode);
-void op_shr(system_t* system, opcode_t opcode);
-void op_shl(system_t* system, opcode_t opcode);
-void op_jz(system_t* system, opcode_t opcode);
-void op_jnz(system_t* system, opcode_t opcode);
-void op_jmp(system_t* system, opcode_t opcode);
-void op_cmp(system_t* system, opcode_t opcode);
-void op_push(system_t* system, opcode_t opcode);
-void op_pop(system_t* system, opcode_t opcode);
-void op_hlt(system_t* system, opcode_t opcode);
-void op_mov(system_t* system, opcode_t opcode);
-void op_nop(system_t* system, opcode_t opcode);
+// void op_load(system_t* system, opcode_t opcode);
+// void op_store(system_t* system, opcode_t opcode);
+// void op_add(system_t* system, opcode_t opcode);
+// void op_sub(system_t* system, opcode_t opcode);
+// void op_mul(system_t* system, opcode_t opcode);
+// void op_div(system_t* system, opcode_t opcode);
+// void op_xor(system_t* system, opcode_t opcode);
+// void op_or(system_t* system, opcode_t opcode);
+// void op_and(system_t* system, opcode_t opcode);
+// void op_shr(system_t* system, opcode_t opcode);
+// void op_shl(system_t* system, opcode_t opcode);
+// void op_jz(system_t* system, opcode_t opcode);
+// void op_jnz(system_t* system, opcode_t opcode);
+// void op_jmp(system_t* system, opcode_t opcode);
+// void op_cmp(system_t* system, opcode_t opcode);
+// void op_push(system_t* system, opcode_t opcode);
+// void op_pop(system_t* system, opcode_t opcode);
+// void op_hlt(system_t* system, opcode_t opcode);
+// void op_mov(system_t* system, opcode_t opcode);
+// void op_nop(system_t* system, opcode_t opcode);
 
 
 /* Opcodes handler type */
