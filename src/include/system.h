@@ -6,6 +6,6 @@
 
 
 typedef struct {
-    cpu_t cpu;                      
+    cpu_t* cpu;                      
     uint8_t ram[MEMORY_SIZE];
 } system_t;
